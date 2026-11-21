@@ -348,3 +348,485 @@ footer {
     font-size: 2.4rem;
   }
 }
+
+/* =====================================================
+   O BALONISTA - GALERIA MASONRY
+   
+   Mantém as variáveis, fontes e identidade existentes.
+   Bege e lilás entram como cores complementares.
+===================================================== */
+
+.pagina-galeria {
+    background: #f5f0e9;
+    color: var(--text-dark);
+}
+
+/* INTRODUÇÃO */
+
+.galeria-introducao {
+    text-align: center;
+    padding: 65px 20px 30px;
+    min-height: auto;
+}
+
+.galeria-etiqueta {
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.galeria-introducao h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--primary-color);
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.galeria-introducao h1 span {
+    color: #6ca68e;
+}
+
+.galeria-introducao p {
+    color: #6ca68e;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+}
+
+/* FILTROS */
+
+.galeria-filtros {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 15px 40px;
+}
+
+.filtro-galeria {
+    background: #fffdf9;
+    color: var(--primary-color);
+    border: 1px solid rgba(33, 103, 130, .2);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.filtro-galeria:hover {
+    background: #e9e0eb;
+    border-color: #6ca68e;
+}
+
+.filtro-galeria.ativo {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* MASONRY */
+
+.galeria-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 4% 70px;
+    min-height: 200px;
+}
+
+.galeria-masonry {
+    columns: 4 240px;
+    column-gap: 18px;
+}
+
+.galeria-card {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 18px;
+    break-inside: avoid;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #fffdf9;
+    box-shadow: 0 7px 24px rgba(54, 65, 74, .09);
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.galeria-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(54, 65, 74, .15);
+}
+
+.galeria-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .5s ease;
+}
+
+.galeria-card:hover img {
+    transform: scale(1.035);
+}
+
+/* Texto sobre a fotografia */
+
+.galeria-card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+    background: linear-gradient(
+        transparent 50%,
+        rgba(25, 38, 45, .65)
+    );
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+
+.galeria-card:hover .galeria-card-overlay {
+    opacity: 1;
+}
+
+.galeria-card-overlay h3 {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* BOTÃO FAVORITAR */
+
+.galeria-card-favorito {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .93);
+    color: #6ca68e;
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+    transition: .2s ease;
+}
+
+.galeria-card-favorito:hover {
+    transform: scale(1.1);
+}
+
+.galeria-card-favorito.favoritado {
+    background: #6ca68e;
+    color: white;
+}
+
+/* MENSAGEM VAZIA */
+
+.galeria-vazia {
+    text-align: center;
+    padding: 45px 15px;
+    color: #6ca68e;
+    font-family: 'Quicksand', sans-serif;
+}
+
+/* CHAMADA PARA ORÇAMENTO */
+
+.galeria-chamada {
+    background: linear-gradient(135deg, #e8e0eb, #e7f1ed);
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.galeria-chamada-conteudo {
+    max-width: 650px;
+    margin: auto;
+}
+
+.galeria-balao {
+    font-size: 38px;
+}
+
+.galeria-chamada h2 {
+    font-size: clamp(24px, 4vw, 34px);
+    margin: 15px 0;
+}
+
+.galeria-chamada p {
+    color: #68777b;
+    margin-bottom: 25px;
+}
+
+/* RODAPÉ */
+
+.galeria-rodape {
+    background: white;
+    text-align: center;
+    padding: 25px 15px;
+    color: #6ca68e;
+    font-size: 12px;
+}
+
+.galeria-rodape p {
+    margin: 5px;
+}
+
+/* =====================================================
+   LIGHTBOX
+   Janela ampliada com navegação e favoritos
+===================================================== */
+
+.galeria-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(25, 31, 36, .94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 65px 30px;
+}
+
+.galeria-lightbox.aberto {
+    display: flex;
+}
+
+.lightbox-conteudo {
+    max-width: 950px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+}
+
+.lightbox-conteudo img {
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.lightbox-fechar {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 42px;
+    line-height: 1;
+}
+
+.lightbox-seta {
+    position: absolute;
+    top: 42%;
+    border: none;
+    background: rgba(255,255,255,.15);
+    color: white;
+    font-size: 38px;
+    width: 48px;
+    height: 58px;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.lightbox-seta:hover {
+    background: rgba(255,255,255,.3);
+}
+
+.lightbox-anterior {
+    left: 15px;
+}
+
+.lightbox-proxima {
+    right: 15px;
+}
+
+.lightbox-detalhes {
+    color: white;
+    text-align: center;
+    padding: 18px 10px;
+}
+
+.lightbox-detalhes span {
+    color: #b9d9ce;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.lightbox-detalhes h2 {
+    color: white;
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.lightbox-detalhes p {
+    color: #dedede;
+    font-size: 13px;
+}
+
+.lightbox-favorito {
+    background: transparent;
+    border: 1px solid #e8d5e8;
+    color: white;
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 12px;
+    margin: 5px;
+}
+
+.lightbox-favorito.ativo {
+    background: #6ca68e;
+    border-color: #6ca68e;
+}
+
+.lightbox-detalhes small {
+    display: block;
+    color: #c6c6c6;
+    margin-top: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 992px) {
+    .galeria-masonry {
+        columns: 3 200px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .galeria-introducao {
+        padding: 45px 18px 20px;
+    }
+
+    .galeria-introducao h1 {
+        font-size: 30px;
+    }
+
+    /* Duas colunas no celular */
+    .galeria-masonry {
+        columns: 2 130px;
+        column-gap: 10px;
+    }
+
+    .galeria-card {
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    .galeria-container {
+        padding: 0 12px 45px;
+    }
+
+    /* Filtros com rolagem horizontal */
+    .galeria-filtros {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 15px;
+        scrollbar-width: none;
+    }
+
+    .galeria-filtros::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filtro-galeria {
+        flex-shrink: 0;
+        padding: 9px 16px;
+    }
+
+    .galeria-lightbox {
+        padding: 55px 12px 20px;
+    }
+
+    .lightbox-seta {
+        top: 35%;
+        width: 35px;
+        height: 45px;
+        font-size: 28px;
+    }
+
+    .lightbox-anterior {
+        left: 5px;
+    }
+
+    .lightbox-proxima {
+        right: 5px;
+    }
+
+    .lightbox-conteudo img {
+        max-height: 58vh;
+    }
+
+    .galeria-card-overlay {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .galeria-masonry {
+        columns: 2 110px;
+        column-gap: 7px;
+    }
+}
+
+/* Acessibilidade: respeita preferência por menos animação */
+@media (prefers-reduced-motion: reduce) {
+    .galeria-card,
+    .galeria-card img,
+    .filtro-galeria {
+        transition: none;
+    }
+}
+
+/* Botão flutuante do WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1030;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: #1ebe5b;
+  color: #fff;
+  transform: scale(1.08);
+}
+
+@media (max-width: 576px) {
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
+    font-size: 28px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
