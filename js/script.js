@@ -164,20 +164,6 @@ Gostaria de receber um orçamento personalizado!`;
     const fotosGaleria = [
 
         {
-            arquivo: "imgs/fotos/chádebebe.jpg",
-            titulo: "Decoração para Chá de Bebê",
-            categoria: "especial",
-            descricao: "Uma decoração preparada com carinho para chá de bebê."
-        },
-
-        {
-            arquivo: "imgs/fotos/vingadoresbaby.jpg",
-            titulo: "Festa Vingadores Baby",
-            categoria: "infantil",
-            descricao: "Para crianças que adoram super-heróis."
-        },
-
-        {
             arquivo: "imgs/fotos/clinica.jpg",
             titulo: "Decoração Corporativa",
             categoria: "corporativo",
