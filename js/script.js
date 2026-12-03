@@ -242,6 +242,13 @@ Gostaria de receber um orçamento personalizado!`;
             descricao: "Decoração para momentos inesquecíveis."
         },
 
+         {
+            arquivo: "imgs/fotos/floresta.jpeg",
+            titulo: "Festa Bosque",
+            categoria: "infantil",
+            descricao: "Decoração linda com balões pendurados."
+        },
+
 
     ];
 
