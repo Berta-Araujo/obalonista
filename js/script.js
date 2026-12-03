@@ -178,56 +178,56 @@ Gostaria de receber um orçamento personalizado!`;
         },
 
         {
-            arquivo: "imgs/fotos/IMG_5076.jpg",
+            arquivo: "/imgs/fotos/IMG_5076.jpg",
             titulo: "Chá de Bebê Clean",
             categoria: "especial",
             descricao: "Cada detalhe faz parte da experiência."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_5078.jpg",
+            arquivo: "/imgs/fotos/IMG_5078.jpg",
             titulo: "Chá de Bebê Clean",
             categoria: "especial",
             descricao: "Criatividade em cada composição."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_5441.jpg",
+            arquivo: "/imgs/fotos/IMG_5441.jpg",
             titulo: "Festa Fadas e Borboletas",
             categoria: "especial",
             descricao: "Momentos que merecem ser lembrados."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_6072.jpg",
+            arquivo: "/imgs/fotos/IMG_6072.jpg",
             titulo: "Festa Guerreiras do K-Pop",
             categoria: "infantil",
             descricao: "Uma composição simples e linda que surpreende."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_6233.jpg",
+            arquivo: "/imgs/fotos/IMG_6233.jpg",
             titulo: "Festa Godzzila",
             categoria: "infantil",
             descricao: "Uma decoração pensada para celebrar."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_6408.jpg",
+            arquivo: "/imgs/fotos/IMG_6408.jpg",
             titulo: "Festa Branca de Neve Baby",
             categoria: "infantil",
             descricao: "Balões lindos que transformam qualquer ambiente."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_6432.jpg",
+            arquivo: "/imgs/fotos/IMG_6432.jpg",
             titulo: "Festa Futebol",
             categoria: "infantil",
             descricao: "Cores vibrantes para uma festa inesquecível."
         },
 
         {
-            arquivo: "imgs/fotos/IMG_6447.jpg",
+            arquivo: "/imgs/fotos/IMG_6447.jpg",
             titulo: "Decoração Corporativa",
             categoria: "corporativo",
             descricao: "Um cenario especial."
@@ -236,14 +236,14 @@ Gostaria de receber um orçamento personalizado!`;
        
 
         {
-            arquivo: "imgs/fotos/IMG_6557.jpg",
+            arquivo: "/imgs/fotos/IMG_6557.jpg",
             titulo: "Festa Jardim Encantado",
             categoria: "infantil",
             descricao: "Decoração para momentos inesquecíveis."
         },
 
          {
-            arquivo: "imgs/fotos/floresta.jpeg",
+            arquivo: "/imgs/fotos/floresta.jpeg",
             titulo: "Festa Bosque",
             categoria: "infantil",
             descricao: "Decoração linda com balões pendurados."
