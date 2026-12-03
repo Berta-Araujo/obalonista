@@ -164,14 +164,14 @@ Gostaria de receber um orçamento personalizado!`;
     const fotosGaleria = [
 
         {
-            arquivo: "imgs/fotos/clinica.jpg",
+            arquivo: "/imgs/fotos/clinica.jpg",
             titulo: "Decoração Corporativa",
             categoria: "corporativo",
             descricao: "Balões também transformam ambientes profissionais."
         },
 
         {
-            arquivo: "imgs/fotos/gato.png",
+            arquivo: "/imgs/fotos/gato.png",
             titulo: "Festa Gatinhos ",
             categoria: "infantil",
             descricao: "Detalhes especiais para celebrar em um tema lindo."
