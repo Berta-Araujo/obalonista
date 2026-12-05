@@ -163,13 +163,41 @@ Gostaria de receber um orçamento personalizado!`;
 
     const fotosGaleria = [
 
+       {
+            arquivo: "/imgs/fotos/orelhamickeyfazenda (1).jpeg",
+            titulo: "Arco de Entrada - Fazendinha do Mickey",
+            categoria: "infantil",
+            descricao: "Surpreenda seus convidados desde a entrada."
+        },
+        
+        {
+            arquivo: "/imgs/fotos/mickeyfazenda.jpeg",
+            titulo: "Fazendinha do Mickey",
+            categoria: "infantil",
+            descricao: "Paleta de cores que sai do óbvio e traz personalidade ao tema."
+        },
+        
         {
             arquivo: "/imgs/fotos/clinica.jpg",
             titulo: "Decoração Corporativa",
             categoria: "corporativo",
             descricao: "Balões também transformam ambientes profissionais."
+        }, 
+        
+        {
+            arquivo: "/imgs/fotos/floresta.jpeg",
+            titulo: "Festa Bosque",
+            categoria: "infantil",
+            descricao: "Decoração linda com balões pendurados."
         },
-
+        
+       {
+            arquivo: "/imgs/fotos/adulto.jpeg",
+            titulo: "Festa para Adultos ",
+            categoria: "especial",
+            descricao: "Tons metalizados que trazem a elegância que seu evento precisa."
+        },
+        
         {
             arquivo: "/imgs/fotos/gato.png",
             titulo: "Festa Gatinhos ",
@@ -184,17 +212,31 @@ Gostaria de receber um orçamento personalizado!`;
             descricao: "Cada detalhe faz parte da experiência."
         },
 
+         {
+            arquivo: "/imgs/fotos/adulto1.jpeg",
+            titulo: "Festa para Adultos ",
+            categoria: "especial",
+            descricao: "A combinação perfeita de preto e dourado."
+        },
+
         {
             arquivo: "/imgs/fotos/IMG_5078.jpg",
             titulo: "Chá de Bebê Clean",
             categoria: "especial",
             descricao: "Criatividade em cada composição."
         },
+        
+        {
+            arquivo: "/imgs/fotos/IMG_6432.jpg",
+            titulo: "Festa Futebol",
+            categoria: "infantil",
+            descricao: "Cores vibrantes para uma festa inesquecível."
+        },
 
         {
             arquivo: "/imgs/fotos/IMG_5441.jpg",
             titulo: "Festa Fadas e Borboletas",
-            categoria: "especial",
+            categoria: "infantil",
             descricao: "Momentos que merecem ser lembrados."
         },
 
@@ -219,12 +261,7 @@ Gostaria de receber um orçamento personalizado!`;
             descricao: "Balões lindos que transformam qualquer ambiente."
         },
 
-        {
-            arquivo: "/imgs/fotos/IMG_6432.jpg",
-            titulo: "Festa Futebol",
-            categoria: "infantil",
-            descricao: "Cores vibrantes para uma festa inesquecível."
-        },
+       
 
         {
             arquivo: "/imgs/fotos/IMG_6447.jpg",
@@ -242,12 +279,7 @@ Gostaria de receber um orçamento personalizado!`;
             descricao: "Decoração para momentos inesquecíveis."
         },
 
-         {
-            arquivo: "/imgs/fotos/floresta.jpeg",
-            titulo: "Festa Bosque",
-            categoria: "infantil",
-            descricao: "Decoração linda com balões pendurados."
-        },
+        
 
 
     ];
