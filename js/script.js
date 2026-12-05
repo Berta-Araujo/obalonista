@@ -225,6 +225,14 @@ Gostaria de receber um orçamento personalizado!`;
             categoria: "especial",
             descricao: "Criatividade em cada composição."
         },
+
+         {
+            arquivo: "/imgs/fotos/aereomenina.jpeg",
+            titulo: "Festa Bosque para meninas",
+            categoria: "infantil",
+            descricao: "A beleza que um arco aéreo pode agregar ao seu evento! ."
+        },
+        
         
         {
             arquivo: "/imgs/fotos/IMG_6432.jpg",
@@ -247,11 +255,26 @@ Gostaria de receber um orçamento personalizado!`;
             descricao: "Uma composição simples e linda que surpreende."
         },
 
+         {
+            arquivo: "/imgs/fotos/corporativo2.jpeg",
+            titulo: "Guirlanda orgânica para evento corporativo",
+            categoria: "especial",
+            descricao: "Uma entrada especial para dias de eventos especiais em sua empresa."
+        },
+        
+
         {
-            arquivo: "/imgs/fotos/IMG_6233.jpg",
-            titulo: "Festa Godzzila",
-            categoria: "infantil",
-            descricao: "Uma decoração pensada para celebrar."
+            arquivo: "/imgs/fotos/charosaeverde.jpeg",
+            titulo: "Chá Revelação",
+            categoria: "especial",
+            descricao: "Uma decoração especial para a revelação, em cores não tão óbvias."
+        },
+
+         {
+            arquivo: "/imgs/fotos/adulto4.jpeg",
+            titulo: "Festa ao ar livre",
+            categoria: "especial",
+            descricao: "Combinação perfeita de uma decoração ao ar livre e balões."
         },
 
         {
