@@ -258,7 +258,7 @@ Gostaria de receber um orçamento personalizado!`;
          {
             arquivo: "/imgs/fotos/corporativo2.jpeg",
             titulo: "Guirlanda orgânica para evento corporativo",
-            categoria: "especial",
+            categoria: "corporativo",
             descricao: "Uma entrada especial para dias de eventos especiais em sua empresa."
         },
         
