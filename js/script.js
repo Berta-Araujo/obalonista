@@ -1,4 +1,72 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const temaSalvo = localStorage.getItem("obalonista_tema");
+    const botaoTema = document.createElement("button");
+    const iconeTema = document.createElement("i");
+    const botaoTopo = document.createElement("button");
+    const iconeTopo = document.createElement("i");
+    const controles = document.createElement("div");
+
+    controles.className = "site-controls";
+    controles.setAttribute("aria-label", "Controles da página");
+
+    botaoTema.type = "button";
+    botaoTema.className = "site-control-button theme-toggle";
+    botaoTema.setAttribute("aria-pressed", temaSalvo === "dark" ? "true" : "false");
+    iconeTema.className = temaSalvo === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+    iconeTema.setAttribute("aria-hidden", "true");
+    botaoTema.appendChild(iconeTema);
+
+    botaoTopo.type = "button";
+    botaoTopo.className = "site-control-button";
+    botaoTopo.setAttribute("aria-label", "Voltar ao topo");
+    botaoTopo.title = "Voltar ao topo";
+    botaoTopo.hidden = true;
+    iconeTopo.className = "bi bi-arrow-up";
+    iconeTopo.setAttribute("aria-hidden", "true");
+    botaoTopo.appendChild(iconeTopo);
+
+    document.body.dataset.theme = temaSalvo === "dark" ? "dark" : "light";
+    controles.appendChild(botaoTopo);
+    document.body.appendChild(controles);
+
+    const navbarContainer = document.querySelector(".top-navbar .container");
+    if (navbarContainer) {
+        navbarContainer.appendChild(botaoTema);
+    } else {
+        controles.appendChild(botaoTema);
+    }
+
+    function atualizarBotaoTema() {
+        const temaEscuroAtivo = document.body.dataset.theme === "dark";
+        botaoTema.setAttribute("aria-label", temaEscuroAtivo ? "Ativar modo claro" : "Ativar modo escuro");
+        botaoTema.title = temaEscuroAtivo ? "Ativar modo claro" : "Ativar modo escuro";
+        botaoTema.setAttribute("aria-pressed", temaEscuroAtivo ? "true" : "false");
+        iconeTema.className = temaEscuroAtivo ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+    }
+
+    atualizarBotaoTema();
+
+    botaoTema.addEventListener("click", () => {
+        const novoTema = document.body.dataset.theme === "dark" ? "light" : "dark";
+        document.body.dataset.theme = novoTema;
+        localStorage.setItem("obalonista_tema", novoTema);
+        atualizarBotaoTema();
+    });
+
+    function atualizarVisibilidadeBotaoTopo() {
+        botaoTopo.hidden = window.scrollY < 300;
+    }
+
+    window.addEventListener("scroll", atualizarVisibilidadeBotaoTopo, { passive: true });
+    atualizarVisibilidadeBotaoTopo();
+
+    botaoTopo.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+    });
+
     // Página Principal (Formulário de Contato)
     const contactForm = document.getElementById("contact-form");
     if (contactForm) {
@@ -126,7 +194,8 @@ ${mensagem}`;
 
         if (btApagar) {
             btApagar.addEventListener('click', () => {
-                localStorage.clear();
+                ['largura', 'altura', 'colunas', 'tipoBalao', 'valorEstimado', 'dataSimulacao']
+                    .forEach((chave) => localStorage.removeItem(chave));
                 ultimaSimulacao.style.display = 'none';
                 alert('Histórico apagado com sucesso!');
             });

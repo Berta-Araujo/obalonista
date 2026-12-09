@@ -343,6 +343,200 @@ footer {
   margin-top: 30px;
 }
 
+body[data-theme="dark"] {
+  --primary-color: #79b7cc;
+  --primary-hover: #9ad0e0;
+  --accent-pink: #83b99e;
+  --accent-pink-hover: #a1d1b6;
+  --bg-pastel-blue: #253944;
+  --bg-pastel-pink: #30313d;
+  --bg-pastel-yellow: #3c3526;
+  --text-dark: #e2e8f0;
+  --card-border: rgba(148, 163, 184, 0.2);
+  background-color: #161d24;
+  color: #e2e8f0;
+  color-scheme: dark;
+}
+
+body[data-theme="dark"] header,
+body[data-theme="dark"] .top-navbar,
+body[data-theme="dark"] .bg-white {
+  background-color: #202a33 !important;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .top-navbar {
+  border-color: #34434e !important;
+}
+
+body[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+body[data-theme="dark"] .btn-whimsical-pink {
+  background-color: #316b52;
+}
+
+body[data-theme="dark"] .btn-whimsical-pink:hover {
+  background-color: #295841;
+}
+
+body[data-theme="dark"] .btn-whimsical-blue {
+  background-color: #216782;
+}
+
+body[data-theme="dark"] .btn-whimsical-blue:hover {
+  background-color: #174b60;
+}
+
+body[data-theme="dark"] .hero-section {
+  background: linear-gradient(135deg, #292832 0%, #1c3039 100%);
+}
+
+body[data-theme="dark"] .hero-subtitle,
+body[data-theme="dark"] .text-muted,
+body[data-theme="dark"] .text-secondary {
+  color: #bdc9d3 !important;
+}
+
+body[data-theme="dark"] #about .rounded-4 {
+  background-color: #253944 !important;
+}
+
+body[data-theme="dark"] #services {
+  background-color: #1b242c !important;
+}
+
+body[data-theme="dark"] .about-box,
+body[data-theme="dark"] .feature-badge-card,
+body[data-theme="dark"] .whimsical-card,
+body[data-theme="dark"] .info-card,
+body[data-theme="dark"] .simulador,
+body[data-theme="dark"] .ultima-simulacao {
+  background-color: #202a33;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .contact-wrapper {
+  background: linear-gradient(135deg, #253944 0%, #30313d 100%);
+}
+
+body[data-theme="dark"] .form-control,
+body[data-theme="dark"] .form-select {
+  background-color: #182129;
+  border-color: #52616c;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .form-control::placeholder {
+  color: #aab7c2;
+}
+
+body[data-theme="dark"] .resultado {
+  background-color: #253944;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .valor {
+  color: #9ad0e0;
+}
+
+body[data-theme="dark"] .aviso {
+  background-color: #3c3526;
+  color: #f0dfb6;
+}
+
+body[data-theme="dark"] .pagina-galeria {
+  background: #161d24;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .filtro-galeria,
+body[data-theme="dark"] .galeria-card {
+  background: #202a33;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .filtro-galeria:hover {
+  background: #30313d;
+}
+
+body[data-theme="dark"] .filtro-galeria.ativo,
+body[data-theme="dark"] .filtro-galeria.ativo:hover {
+  background: #216782;
+  border-color: #216782;
+  color: #fff;
+}
+
+body[data-theme="dark"] .galeria-chamada {
+  background: linear-gradient(135deg, #30313d, #253944);
+}
+
+body[data-theme="dark"] .galeria-chamada p,
+body[data-theme="dark"] .galeria-introducao p {
+  color: #bdc9d3;
+}
+
+body[data-theme="dark"] .galeria-rodape {
+  background: #202a33;
+  color: #a1d1b6;
+}
+
+body[data-theme="dark"] .galeria-introducao h1 span,
+body[data-theme="dark"] .galeria-vazia {
+  color: #a1d1b6;
+}
+
+body[data-theme="dark"] .galeria-card-favorito.favoritado,
+body[data-theme="dark"] .lightbox-favorito.ativo {
+  background: #316b52;
+  border-color: #316b52;
+  color: #fff;
+}
+
+.site-controls {
+  position: fixed;
+  z-index: 1030;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.site-control-button {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #216782;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.22);
+  font-size: 1.2rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.site-control-button:hover {
+  background: #174b60;
+  transform: translateY(-2px);
+}
+
+.site-control-button:focus-visible {
+  outline: 3px solid var(--accent-pink);
+  outline-offset: 3px;
+}
+
+.site-control-button[hidden] {
+  display: none;
+}
+
 @media (max-width: 991.98px) {
   .hero-title {
     font-size: 2.4rem;
