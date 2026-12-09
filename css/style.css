@@ -343,6 +343,56 @@ footer {
   margin-top: 30px;
 }
 
+.footer-policy-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-policy-link:hover,
+.footer-policy-link:focus {
+  color: var(--accent-pink);
+}
+
+.policy-page {
+  background: linear-gradient(135deg, #f0f7fa 0%, #fff5f7 100%);
+}
+
+.policy-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.policy-eyebrow {
+  color: var(--accent-pink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.policy-section {
+  margin-bottom: 2.25rem;
+}
+
+.policy-section h2 {
+  margin-bottom: 0.85rem;
+  font-size: 1.35rem;
+}
+
+.policy-section p,
+.policy-section li {
+  line-height: 1.75;
+}
+
+.policy-section ul {
+  padding-left: 1.25rem;
+}
+
+.policy-section a {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
 body[data-theme="dark"] {
   --primary-color: #79b7cc;
   --primary-hover: #9ad0e0;
@@ -419,6 +469,19 @@ body[data-theme="dark"] .ultima-simulacao {
 
 body[data-theme="dark"] .contact-wrapper {
   background: linear-gradient(135deg, #253944 0%, #30313d 100%);
+}
+
+body[data-theme="dark"] .policy-page {
+  background: linear-gradient(135deg, #1c3039 0%, #292832 100%);
+}
+
+body[data-theme="dark"] .policy-content {
+  background-color: #202a33;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .policy-section a {
+  color: #9ad0e0;
 }
 
 body[data-theme="dark"] .form-control,
