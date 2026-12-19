@@ -199,6 +199,7 @@ section {
   object-fit: cover;
   object-position: center 30%;
   border-bottom: 4px solid var(--bg-pastel-pink);
+  flex-shrink: 0;
 }
 
 .service-icon {
@@ -216,6 +217,7 @@ section {
   border: 3px solid white;
   color: var(--primary-color);
   font-size: 1.5rem;
+  flex-shrink: 0;
 }
 
 .iconeC {
@@ -1154,11 +1156,19 @@ body[data-theme="dark"] .lightbox-favorito.ativo {
 .portfolio-preview-card {
   position: relative;
   display: block;
+  width: 100%;
+  height: 360px;
   overflow: hidden;
   border-radius: 1.25rem;
-  aspect-ratio: 4 / 5;
   box-shadow: 0 10px 28px rgba(33, 103, 130, 0.08);
   text-decoration: none;
+  background-color: var(--bg-pastel-blue);
+}
+
+@media (max-width: 576px) {
+  .portfolio-preview-card {
+    height: 220px;
+  }
 }
 
 .portfolio-preview-card img {
