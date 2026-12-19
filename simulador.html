@@ -5,6 +5,17 @@ permalink: /simulador/
 <html lang="pt-BR">
 
 <head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WPNWB3NS');</script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador de Orçamento de Balões | O Balonista</title>
@@ -86,6 +97,11 @@ permalink: /simulador/
 </head>
 
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPNWB3NS" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     <header class="py-2 bg-white border-bottom">
         <div class="container d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
@@ -124,6 +140,9 @@ permalink: /simulador/
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/#services">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#faq">Dúvidas</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/#contact">Contato</a>
@@ -208,8 +227,12 @@ permalink: /simulador/
                                     Duas colunas laterais
                                 </option>
 
+                                <option value="arco">
+                                    Arco completo (duas laterais + topo)
+                                </option>
+
                                 <option value="0">
-                                    Projeto personalizado
+                                    Projeto personalizado (arco aéreo / suspenso)
                                 </option>
 
                             </select>
@@ -251,6 +274,9 @@ permalink: /simulador/
                             </button>
 
                         </div>
+
+                        <!-- ALERTA DE VALIDAÇÃO / PROJETO PERSONALIZADO -->
+                        <div id="simuladorAlerta" class="alert alert-warning mt-3 mb-0" role="alert" hidden></div>
 
                         <!-- RESULTADO -->
                         <div id="resultado" class="resultado">
@@ -363,18 +389,38 @@ permalink: /simulador/
     </main>
 
     <!-- RODAPÉ -->
-    <footer class="bg-dark text-white text-center p-4">
-
+    <footer class="site-footer py-5">
         <div class="container">
-
-            <p class="mb-2">
-                &copy; 2026 - O Balonista.
-                Todos os direitos reservados.
-            </p>
-            <a href="/politica-de-privacidade/" class="footer-policy-link">Política de Privacidade</a>
-
+            <div class="row g-4 align-items-center text-center text-md-start">
+                <div class="col-md-5">
+                    <p class="footer-brand mb-1">O Balonista</p>
+                    <p class="small mb-2">Decoração personalizada com balões em Presidente Prudente - SP e região.
+                        <strong>Sem balão não tem graça!</strong></p>
+                </div>
+                <div class="col-md-4">
+                    <nav aria-label="Links do rodapé" class="footer-nav d-flex flex-wrap justify-content-center justify-content-md-start gap-3 small">
+                        <a href="/">Início</a>
+                        <a href="/#services">Serviços</a>
+                        <a href="/galeria/">Galeria</a>
+                        <a href="/simulador/">Simulador</a>
+                        <a href="/politica-de-privacidade/">Privacidade</a>
+                    </nav>
+                </div>
+                <div class="col-md-3 text-center text-md-end">
+                    <div class="footer-social d-inline-flex gap-2">
+                        <a href="https://www.instagram.com/obalonista_/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram de O Balonista"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.facebook.com/OBalonistapp" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook de O Balonista"><i class="bi bi-facebook"></i></a>
+                        <a href="https://wa.me/5518991924483?text=Ol%C3%A1%2C%20Gabriel!%20Vim%20pelo%20simulador%20e%20gostaria%20de%20um%20or%C3%A7amento."
+                            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de O Balonista"><i
+                                class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider my-4">
+            <p class="mb-0 small text-center">&copy; 2026 - O Balonista. Todos os direitos reservados.</p>
         </div>
-
     </footer>
 
     <!-- Botão flutuante WhatsApp -->

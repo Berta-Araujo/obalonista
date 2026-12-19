@@ -67,34 +67,76 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Página Principal (Formulário de Contato)
+    // Página Principal (Formulário de Contato e Seleção de Serviço)
     const contactForm = document.getElementById("contact-form");
     if (contactForm) {
+        const subjectField = document.getElementById("subject-field");
+        const telField = document.getElementById("tel-field");
+        const serviceField = document.getElementById("service-field");
+
+        if (subjectField) {
+            const hoje = new Date();
+            const ano = hoje.getFullYear();
+            const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+            const dia = String(hoje.getDate()).padStart(2, "0");
+            subjectField.min = `${ano}-${mes}-${dia}`;
+        }
+
+        if (telField) {
+            telField.addEventListener("input", () => {
+                let digitos = telField.value.replace(/\D/g, "").slice(0, 11);
+                if (digitos.length > 6) {
+                    telField.value = `(${digitos.slice(0, 2)}) ${digitos.slice(2, digitos.length === 11 ? 7 : 6)}-${digitos.slice(digitos.length === 11 ? 7 : 6)}`;
+                } else if (digitos.length > 2) {
+                    telField.value = `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+                } else if (digitos.length > 0) {
+                    telField.value = `(${digitos}`;
+                }
+            });
+        }
+
+        document.querySelectorAll(".js-selecionar-servico").forEach((botao) => {
+            botao.addEventListener("click", () => {
+                const servico = botao.dataset.servico;
+                if (serviceField && servico) {
+                    serviceField.value = servico;
+                }
+            });
+        });
+
         contactForm.addEventListener("submit", function (e) {
             e.preventDefault();
 
-            const nome = document.getElementById("name-field").value;
-            const tel = document.getElementById("tel-field").value;
-            const assunto = document.getElementById("subject-field").value;
-            const mensagem = document.getElementById("message-field").value;
+            const nome = document.getElementById("name-field").value.trim();
+            const tel = document.getElementById("tel-field").value.trim();
+            const servico = serviceField ? serviceField.value : "";
+            const dataRaw = document.getElementById("subject-field").value;
+            const mensagem = document.getElementById("message-field").value.trim();
+
+            let dataFormatada = dataRaw;
+            if (dataRaw && dataRaw.includes("-")) {
+                const [ano, mes, dia] = dataRaw.split("-");
+                dataFormatada = `${dia}/${mes}/${ano}`;
+            }
+
+            const linhaServico = servico ? `\nTipo de evento/decoração: ${servico}` : "";
 
             const texto = `Olá, Gabriel!
 
 Meu nome é ${nome}
-Telefone: ${tel}
-Data da Comemoração: ${assunto}
+Telefone: ${tel}${linhaServico}
+Data da Comemoração: ${dataFormatada}
 Mensagem:
 ${mensagem}`;
 
             const numero = "5518991924483";
             const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
-            window.open(url, "_blank");
+            window.open(url, "_blank", "noopener,noreferrer");
         });
     }
 
     // Página de Simulador
-    
     const largura = document.getElementById('largura');
     const altura = document.getElementById('altura');
     const colunas = document.getElementById('colunas');
@@ -106,6 +148,7 @@ ${mensagem}`;
     const ultimaSimulacao = document.getElementById('ultimaSimulacao');
     const historicoResultado = document.getElementById('historicoResultado');
     const btApagar = document.getElementById('btApagar');
+    const simuladorAlerta = document.getElementById('simuladorAlerta');
 
     if (btCalcular) {
         let valorEstimado = 0;
@@ -116,47 +159,88 @@ ${mensagem}`;
         let alturaPainel = 0;
         let simulacaoValida = false;
 
+        function mostrarAlertaSimulador(mensagem, tipo = 'warning', incluirLinkWhatsapp = false) {
+            if (!simuladorAlerta) return;
+            simuladorAlerta.className = `alert alert-${tipo} mt-3 mb-0`;
+            simuladorAlerta.textContent = mensagem;
+
+            if (incluirLinkWhatsapp) {
+                const quebra = document.createElement('div');
+                quebra.className = 'mt-2';
+                const link = document.createElement('a');
+                const textoPersonalizado = 'Olá, Gabriel! Gostaria de solicitar um orçamento para um projeto personalizado de decoração com balões.';
+                link.href = `https://wa.me/5518991924483?text=${encodeURIComponent(textoPersonalizado)}`;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'btn btn-whatsapp btn-sm mt-1';
+                link.innerHTML = '<i class="bi bi-whatsapp me-1"></i> Solicitar projeto personalizado no WhatsApp';
+                quebra.appendChild(link);
+                simuladorAlerta.appendChild(quebra);
+            }
+
+            simuladorAlerta.hidden = false;
+        }
+
+        function ocultarAlertaSimulador() {
+            if (simuladorAlerta) {
+                simuladorAlerta.hidden = true;
+            }
+        }
+
         btCalcular.addEventListener('click', () => {
             larguraPainel = parseFloat(largura.value);
             alturaPainel = parseFloat(altura.value);
-            const quantidadeColunas = parseInt(colunas.value);
+            const disposicao = colunas.value;
             const precoMetro = parseFloat(tipoBalao.value);
 
             resultado.style.display = 'none';
             simulacaoValida = false;
+            ocultarAlertaSimulador();
 
             if (!Number.isFinite(larguraPainel) || !Number.isFinite(alturaPainel) || larguraPainel <= 0 || alturaPainel <= 0) {
-                alert('Informe medidas válidas para o painel!');
+                mostrarAlertaSimulador('Informe medidas válidas de largura e altura para o painel.');
                 return;
             }
 
-            if (colunas.value === '') {
-                alert('Selecione a disposição dos balões!');
+            if (disposicao === '') {
+                mostrarAlertaSimulador('Selecione como deseja distribuir os balões.');
                 return;
             }
 
-            if (quantidadeColunas === 0) {
-                alert('Projetos personalizados precisam de avaliação individual. Entre em contato para solicitar seu orçamento!');
+            if (disposicao === '0') {
+                mostrarAlertaSimulador(
+                    'Projetos personalizados (arcos aéreos, balões suspensos ou cenários completos) precisam de avaliação individual para o melhor resultado.',
+                    'info',
+                    true
+                );
                 return;
             }
 
             if (tipoBalao.value === '') {
-                alert('Selecione o tipo de balão!');
+                mostrarAlertaSimulador('Selecione o tipo de balão desejado.');
                 return;
             }
 
-            descricaoColunas = (quantidadeColunas === 1) ? 'Uma coluna lateral' : 'Duas colunas laterais';
-            descricaoBalao = (precoMetro === 140) ? 'Cores tradicionais' : 'Cores especiais ou metalizadas';
+            if (disposicao === '1') {
+                descricaoColunas = 'Uma coluna lateral';
+                metrosBalao = alturaPainel;
+            } else if (disposicao === '2') {
+                descricaoColunas = 'Duas colunas laterais';
+                metrosBalao = alturaPainel * 2;
+            } else if (disposicao === 'arco') {
+                descricaoColunas = 'Arco completo (duas laterais + topo)';
+                metrosBalao = (alturaPainel * 2) + larguraPainel;
+            }
 
-            // Correção dos operadores de multiplicação (*)
-            metrosBalao = alturaPainel * quantidadeColunas;
+            metrosBalao = Number(metrosBalao.toFixed(1));
+            descricaoBalao = (precoMetro === 140) ? 'Cores tradicionais' : 'Cores customizadas ou metalizadas';
             valorEstimado = metrosBalao * precoMetro;
 
             document.getElementById('medidasResultado').textContent = `Painel: ${larguraPainel}m de largura x ${alturaPainel}m de altura`;
             document.getElementById('colunasResultado').textContent = `Decoração: ${descricaoColunas}`;
             document.getElementById('tipoResultado').textContent = `Balões: ${descricaoBalao}`;
             document.getElementById('metrosResultado').textContent = `Quantidade estimada: ${metrosBalao} metros lineares`;
-            
+
             valorResultado.textContent = valorEstimado.toLocaleString('pt-BR', {
                 style: 'currency',
                 currency: 'BRL'
@@ -167,12 +251,13 @@ ${mensagem}`;
 
             localStorage.setItem('largura', larguraPainel);
             localStorage.setItem('altura', alturaPainel);
-            localStorage.setItem('colunas', quantidadeColunas);
+            localStorage.setItem('colunas', disposicao);
             localStorage.setItem('tipoBalao', precoMetro);
             localStorage.setItem('valorEstimado', valorEstimado);
             localStorage.setItem('dataSimulacao', new Date().toLocaleDateString('pt-BR'));
 
             mostrarHistorico();
+            resultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
 
         function mostrarHistorico() {
@@ -197,7 +282,7 @@ ${mensagem}`;
                 ['largura', 'altura', 'colunas', 'tipoBalao', 'valorEstimado', 'dataSimulacao']
                     .forEach((chave) => localStorage.removeItem(chave));
                 ultimaSimulacao.style.display = 'none';
-                alert('Histórico apagado com sucesso!');
+                mostrarAlertaSimulador('Histórico apagado com sucesso.', 'success');
             });
         }
 
@@ -219,7 +304,7 @@ Gostaria de receber um orçamento personalizado!`;
 
                 const numero = '5518991924483';
                 const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-                window.open(url, '_blank');
+                window.open(url, '_blank', 'noopener,noreferrer');
             });
         }
 
@@ -231,149 +316,120 @@ Gostaria de receber um orçamento personalizado!`;
     // GALERIA O BALONISTA
 
     const fotosGaleria = [
-
-       {
-            arquivo: "/imgs/fotos/orelhamickeyfazenda (1).jpeg",
+        {
+            arquivo: "/imgs/web/arco-entrada-fazendinha-mickey.jpg",
             titulo: "Arco de Entrada - Fazendinha do Mickey",
             categoria: "infantil",
             descricao: "Surpreenda seus convidados desde a entrada."
         },
-        
         {
-            arquivo: "/imgs/fotos/mickeyfazenda.jpeg",
+            arquivo: "/imgs/web/festa-fazendinha-mickey-baloes.jpg",
             titulo: "Fazendinha do Mickey",
             categoria: "infantil",
             descricao: "Paleta de cores que sai do óbvio e traz personalidade ao tema."
         },
-        
         {
-            arquivo: "/imgs/fotos/clinica.jpg",
+            arquivo: "/imgs/web/arco-organico-corporativo-clinica.jpg",
             titulo: "Decoração Corporativa",
             categoria: "corporativo",
             descricao: "Balões também transformam ambientes profissionais."
-        }, 
-        
+        },
         {
-            arquivo: "/imgs/fotos/floresta.jpeg",
+            arquivo: "/imgs/web/festa-bosque-baloes-suspensos.jpg",
             titulo: "Festa Bosque",
             categoria: "infantil",
             descricao: "Decoração linda com balões pendurados."
         },
-        
-       {
-            arquivo: "/imgs/fotos/adulto.jpeg",
-            titulo: "Festa para Adultos ",
+        {
+            arquivo: "/imgs/web/festa-adulto-baloes-metalizados.jpg",
+            titulo: "Festa para Adultos",
             categoria: "especial",
             descricao: "Tons metalizados que trazem a elegância que seu evento precisa."
         },
-        
         {
-            arquivo: "/imgs/fotos/gato.png",
-            titulo: "Festa Gatinhos ",
+            arquivo: "/imgs/web/festa-infantil-gatinhos-baloes.jpg",
+            titulo: "Festa Gatinhos",
             categoria: "infantil",
             descricao: "Detalhes especiais para celebrar em um tema lindo."
         },
-
         {
-            arquivo: "/imgs/fotos/IMG_5076.jpg",
+            arquivo: "/imgs/web/cha-de-bebe-clean-baloes-1.jpg",
             titulo: "Chá de Bebê Clean",
             categoria: "especial",
             descricao: "Cada detalhe faz parte da experiência."
         },
-
-         {
-            arquivo: "/imgs/fotos/adulto1.jpeg",
-            titulo: "Festa para Adultos ",
+        {
+            arquivo: "/imgs/web/festa-adulto-preto-dourado.jpg",
+            titulo: "Festa para Adultos Preto e Dourado",
             categoria: "especial",
             descricao: "A combinação perfeita de preto e dourado."
         },
-
         {
-            arquivo: "/imgs/fotos/IMG_5078.jpg",
-            titulo: "Chá de Bebê Clean",
+            arquivo: "/imgs/web/cha-de-bebe-clean-baloes-2.jpg",
+            titulo: "Chá de Bebê Clean - Detalhes",
             categoria: "especial",
             descricao: "Criatividade em cada composição."
         },
-
-         {
-            arquivo: "/imgs/fotos/aereomenina.jpeg",
-            titulo: "Festa Bosque para meninas",
-            categoria: "infantil",
-            descricao: "A beleza que um arco aéreo pode agregar ao seu evento! ."
-        },
-        
-        
         {
-            arquivo: "/imgs/fotos/IMG_6432.jpg",
+            arquivo: "/imgs/web/arco-aereo-festa-bosque-menina.jpg",
+            titulo: "Festa Bosque para Meninas",
+            categoria: "infantil",
+            descricao: "A beleza que um arco aéreo pode agregar ao seu evento!"
+        },
+        {
+            arquivo: "/imgs/web/festa-infantil-futebol-baloes.jpg",
             titulo: "Festa Futebol",
             categoria: "infantil",
             descricao: "Cores vibrantes para uma festa inesquecível."
         },
-
         {
-            arquivo: "/imgs/fotos/IMG_5441.jpg",
+            arquivo: "/imgs/web/festa-fadas-borboletas-baloes.jpg",
             titulo: "Festa Fadas e Borboletas",
             categoria: "infantil",
             descricao: "Momentos que merecem ser lembrados."
         },
-
         {
-            arquivo: "/imgs/fotos/IMG_6072.jpg",
+            arquivo: "/imgs/web/festa-guerreiras-kpop-baloes.jpg",
             titulo: "Festa Guerreiras do K-Pop",
             categoria: "infantil",
             descricao: "Uma composição simples e linda que surpreende."
         },
-
-         {
-            arquivo: "/imgs/fotos/corporativo2.jpeg",
+        {
+            arquivo: "/imgs/web/guirlanda-organica-corporativo.jpg",
             titulo: "Guirlanda orgânica para evento corporativo",
             categoria: "corporativo",
             descricao: "Uma entrada especial para dias de eventos especiais em sua empresa."
         },
-        
-
         {
-            arquivo: "/imgs/fotos/charosaeverde.jpeg",
+            arquivo: "/imgs/web/cha-revelacao-baloes-rosa-verde.jpg",
             titulo: "Chá Revelação",
             categoria: "especial",
             descricao: "Uma decoração especial para a revelação, em cores não tão óbvias."
         },
-
-         {
-            arquivo: "/imgs/fotos/adulto4.jpeg",
-            titulo: "Festa ao ar livre",
+        {
+            arquivo: "/imgs/web/festa-ar-livre-baloes.jpg",
+            titulo: "Festa ao Ar Livre",
             categoria: "especial",
             descricao: "Combinação perfeita de uma decoração ao ar livre e balões."
         },
-
         {
-            arquivo: "/imgs/fotos/IMG_6408.jpg",
+            arquivo: "/imgs/web/festa-branca-de-neve-baby-baloes.jpg",
             titulo: "Festa Branca de Neve Baby",
             categoria: "infantil",
             descricao: "Balões lindos que transformam qualquer ambiente."
         },
-
-       
-
         {
-            arquivo: "/imgs/fotos/IMG_6447.jpg",
-            titulo: "Decoração Corporativa",
+            arquivo: "/imgs/web/decoracao-corporativa-baloes.jpg",
+            titulo: "Cenário Corporativo com Balões",
             categoria: "corporativo",
-            descricao: "Um cenario especial."
+            descricao: "Um cenário especial para destacar sua marca."
         },
-
-       
-
         {
-            arquivo: "/imgs/fotos/IMG_6557.jpg",
+            arquivo: "/imgs/web/festa-jardim-encantado-baloes.jpg",
             titulo: "Festa Jardim Encantado",
             categoria: "infantil",
             descricao: "Decoração para momentos inesquecíveis."
-        },
-
-        
-
-
+        }
     ];
 
 
@@ -403,6 +459,14 @@ Gostaria de receber um orçamento personalizado!`;
 
         const favoritoLightbox = document.getElementById("lightboxFavorito");
 
+        const orcamentoLightbox = document.getElementById("lightboxOrcamento");
+
+        const barraFavoritos = document.getElementById("galeriaFavoritosCta");
+
+        const textoFavoritos = document.getElementById("galeriaFavoritosTexto");
+
+        const btnEnviarFavoritos = document.getElementById("btnEnviarFavoritos");
+
 
         // 3. Caminho das fotografias
         // Como a galeria está em index/galeria/,
@@ -431,6 +495,17 @@ Gostaria de receber um orçamento personalizado!`;
 
         // 6. Salva os favoritos no navegador
 
+        function atualizarBarraFavoritos() {
+            if (!barraFavoritos) return;
+            const quantidade = favoritos.filter((i) => fotosGaleria[i]).length;
+            barraFavoritos.hidden = quantidade === 0;
+            if (textoFavoritos && quantidade > 0) {
+                textoFavoritos.textContent = quantidade === 1
+                    ? "Você favoritou 1 inspiração."
+                    : `Você favoritou ${quantidade} inspirações.`;
+            }
+        }
+
         function salvarFavoritos() {
 
             localStorage.setItem(
@@ -438,6 +513,21 @@ Gostaria de receber um orçamento personalizado!`;
                 JSON.stringify(favoritos)
             );
 
+            atualizarBarraFavoritos();
+
+        }
+
+        if (btnEnviarFavoritos) {
+            btnEnviarFavoritos.addEventListener("click", () => {
+                const titulos = favoritos
+                    .map((i) => fotosGaleria[i]?.titulo?.trim())
+                    .filter(Boolean);
+                if (titulos.length === 0) return;
+
+                const listaTexto = titulos.map((t) => `- ${t}`).join("\n");
+                const mensagem = `Olá, Gabriel! Escolhi estas inspirações na galeria do site O Balonista e gostaria de um orçamento:\n\n${listaTexto}`;
+                window.open(`https://wa.me/5518991924483?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener,noreferrer");
+            });
         }
 
 
@@ -647,9 +737,16 @@ Gostaria de receber um orçamento personalizado!`;
 
             categoriaLightbox.textContent = foto.categoria;
 
+            const listaAtiva = fotosExibidas.length > 0 ? fotosExibidas : fotosGaleria;
+            const posAtual = listaAtiva.indexOf(foto);
+            const indiceExibido = posAtual >= 0 ? posAtual : fotoAtual;
             contadorLightbox.textContent =
-                `${fotoAtual + 1} de ${fotosGaleria.length}`;
+                `${indiceExibido + 1} de ${listaAtiva.length}`;
 
+            if (orcamentoLightbox) {
+                const msg = `Olá, Gabriel! Vi a foto "${foto.titulo.trim()}" na galeria do site O Balonista e gostaria de um orçamento parecido.`;
+                orcamentoLightbox.href = `https://wa.me/5518991924483?text=${encodeURIComponent(msg)}`;
+            }
 
             // Atualiza o botão de favorito
             const estaFavoritada = favoritos.includes(fotoAtual);
@@ -695,25 +792,22 @@ Gostaria de receber um orçamento personalizado!`;
         });
 
 
-        // 14. Navegação entre fotografias
+        // 14. Navegação entre fotografias (respeita o filtro ativo)
 
         function proximaFoto() {
-
-            fotoAtual = (fotoAtual + 1) % fotosGaleria.length;
-
+            const listaAtiva = fotosExibidas.length > 0 ? fotosExibidas : fotosGaleria;
+            const posAtual = listaAtiva.indexOf(fotosGaleria[fotoAtual]);
+            const proximoItem = listaAtiva[(posAtual + 1) % listaAtiva.length];
+            fotoAtual = fotosGaleria.indexOf(proximoItem);
             atualizarLightbox();
-
         }
 
-
         function fotoAnterior() {
-
-            fotoAtual = (
-                fotoAtual - 1 + fotosGaleria.length
-            ) % fotosGaleria.length;
-
+            const listaAtiva = fotosExibidas.length > 0 ? fotosExibidas : fotosGaleria;
+            const posAtual = listaAtiva.indexOf(fotosGaleria[fotoAtual]);
+            const itemAnterior = listaAtiva[(posAtual - 1 + listaAtiva.length) % listaAtiva.length];
+            fotoAtual = fotosGaleria.indexOf(itemAnterior);
             atualizarLightbox();
-
         }
 
 
@@ -811,6 +905,7 @@ Gostaria de receber um orçamento personalizado!`;
         // 18. Inicia a galeria mostrando todas as fotografias
 
         renderizarGaleria(fotosGaleria);
+        atualizarBarraFavoritos();
 
     }
 
