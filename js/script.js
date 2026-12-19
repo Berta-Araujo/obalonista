@@ -462,7 +462,7 @@ Gostaria de receber um orçamento personalizado!`;
 
                 imagem.src = caminhoFotos + foto.arquivo;
 
-                imagem.alt = foto.titulo;
+                imagem.alt = `${foto.titulo.trim()} - Decoração com balões por O Balonista`;
 
                 imagem.loading = "lazy";
 
@@ -639,7 +639,7 @@ Gostaria de receber um orçamento personalizado!`;
 
             imagemLightbox.src = caminhoFotos + foto.arquivo;
 
-            imagemLightbox.alt = foto.titulo;
+            imagemLightbox.alt = `${foto.titulo.trim()} - Decoração com balões por O Balonista`;
 
             tituloLightbox.textContent = foto.titulo;
 
