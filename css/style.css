@@ -26,11 +26,11 @@ h1, h2, h3, h4, h5, h6, .brand-font {
   color: var(--primary-color);
   margin-bottom: 20px;
   font-weight: bold;
-  font-family: 'Quicksand', sans-serif;
+  font-family: 'Fredoka', sans-serif;
 }
 
 .logo {
-  width: 180px;
+  width: 130px;
   height: auto;
   display: block;
   margin: 0 auto;
@@ -276,7 +276,7 @@ label {
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   border: 1px solid #cbd5e1;
-  font-family: 'Quicksand', sans-serif;
+  font-family: 'Poppins', sans-serif;
   background-color: #ffffff;
 }
 
@@ -666,7 +666,7 @@ body[data-theme="dark"] .lightbox-favorito.ativo {
 
 .galeria-introducao p {
     color: #6ca68e;
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 16px;
 }
 
@@ -687,9 +687,9 @@ body[data-theme="dark"] .lightbox-favorito.ativo {
     border: 1px solid rgba(33, 103, 130, .2);
     border-radius: 50px;
     padding: 10px 22px;
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     transition: .25s ease;
 }
 
@@ -812,7 +812,7 @@ body[data-theme="dark"] .lightbox-favorito.ativo {
     text-align: center;
     padding: 45px 15px;
     color: #6ca68e;
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 /* CHAMADA PARA ORÇAMENTO */
@@ -1416,4 +1416,21 @@ body[data-theme="dark"] .faq-accordion .accordion-button:not(.collapsed) {
 
 body[data-theme="dark"] .faq-accordion .accordion-button::after {
   filter: invert(1);
+}
+
+.cities-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 0.9rem;
+}
+
+.cities-details summary:hover {
+  text-decoration: underline;
+}
+
+.error-404-section {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
 }

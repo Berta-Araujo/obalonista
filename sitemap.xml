@@ -1,26 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://obalonista.com.br/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/cha-de-bebe-baloes-brancos.jpg</image:loc>
+      <image:title>Decoração de chá de bebê com balões brancos orgânicos</image:title>
+      <image:caption>Decoração de chá de bebê com balões brancos orgânicos e suspensos em Presidente Prudente - O Balonista</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-tematica-futebol-baloes.jpg</image:loc>
+      <image:title>Arco orgânico de balões para festa tema futebol</image:title>
+      <image:caption>Decoração temática de festa infantil de futebol com arco orgânico de balões em Presidente Prudente</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/arco-entrada-baloes-colorido.jpg</image:loc>
+      <image:title>Arco de entrada colorido com balões</image:title>
+      <image:caption>Arco de entrada personalizado com balões coloridos para recepção de eventos no Oeste Paulista</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://obalonista.com.br/galeria/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/arco-entrada-fazendinha-mickey.jpg</image:loc>
+      <image:title>Arco de Entrada - Fazendinha do Mickey</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-fazendinha-mickey-baloes.jpg</image:loc>
+      <image:title>Decoração com Balões Fazendinha do Mickey</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/arco-organico-corporativo-clinica.jpg</image:loc>
+      <image:title>Arco Orgânico para Decoração Corporativa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-bosque-baloes-suspensos.jpg</image:loc>
+      <image:title>Festa Bosque com Balões Suspensos</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-adulto-baloes-metalizados.jpg</image:loc>
+      <image:title>Festa Adulto com Balões Metalizados</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-infantil-gatinhos-baloes.jpg</image:loc>
+      <image:title>Festa Infantil Gatinhos com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/cha-de-bebe-clean-baloes-1.jpg</image:loc>
+      <image:title>Chá de Bebê Clean com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-adulto-preto-dourado.jpg</image:loc>
+      <image:title>Festa Adulto Preto e Dourado com Balões Bubble</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/cha-de-bebe-clean-baloes-2.jpg</image:loc>
+      <image:title>Detalhes de Chá de Bebê Clean com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/arco-aereo-festa-bosque-menina.jpg</image:loc>
+      <image:title>Arco Aéreo de Balões Festa Bosque para Meninas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-infantil-futebol-baloes.jpg</image:loc>
+      <image:title>Decoração Festa Futebol com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-fadas-borboletas-baloes.jpg</image:loc>
+      <image:title>Festa Fadas e Borboletas com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-guerreiras-kpop-baloes.jpg</image:loc>
+      <image:title>Festa Guerreiras do K-Pop com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/guirlanda-organica-corporativo.jpg</image:loc>
+      <image:title>Guirlanda Orgânica para Evento Corporativo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/cha-revelacao-baloes-rosa-verde.jpg</image:loc>
+      <image:title>Chá Revelação com Balões Rosa e Verde</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-ar-livre-baloes.jpg</image:loc>
+      <image:title>Decoração com Balões em Festa ao Ar Livre</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-branca-de-neve-baby-baloes.jpg</image:loc>
+      <image:title>Festa Branca de Neve Baby com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/decoracao-corporativa-baloes.jpg</image:loc>
+      <image:title>Cenário Corporativo com Balões</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://obalonista.com.br/imgs/web/festa-jardim-encantado-baloes.jpg</image:loc>
+      <image:title>Festa Jardim Encantado com Balões</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://obalonista.com.br/simulador/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://obalonista.com.br/politica-de-privacidade/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
